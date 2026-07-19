@@ -185,7 +185,7 @@ export default function Home() {
               transition={{ duration: 0.8 }}
               className="text-center lg:text-left"
             >
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
+              <h1 className="whitespace-nowrap text-[clamp(1.75rem,5vw,3.75rem)] font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
                 Hey! It's Josue Luviano
               </h1>
               <div className="text-lg md:text-xl mb-8 text-gray-300 space-y-4">
