@@ -4,7 +4,7 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { Calendar, MapPin, Building2 } from "lucide-react"
 
-const timelineData = [
+export const timelineData = [
   {
     id: 1,
     company: "Quickpath",
@@ -79,7 +79,7 @@ const skillsData = {
     { name: "Python", proficiency: 85 },
     { name: "PHP", proficiency: 80 },
   ],
-  "Frontend": [
+  Frontend: [
     { name: "React.js", proficiency: 95 },
     { name: "Next.js", proficiency: 90 },
     { name: "HTML5", proficiency: 90 },
@@ -88,7 +88,7 @@ const skillsData = {
     { name: "Bootstrap", proficiency: 85 },
     { name: "jQuery", proficiency: 75 },
   ],
-  "Backend": [
+  Backend: [
     { name: "Node.js", proficiency: 92 },
     { name: "Express.js", proficiency: 90 },
     { name: "NestJS", proficiency: 88 },
@@ -106,7 +106,7 @@ const skillsData = {
     { name: "Prompt Processing", proficiency: 85 },
     { name: "Inference Pipeline Optimization", proficiency: 83 },
   ],
-  "Databases": [
+  Databases: [
     { name: "PostgreSQL", proficiency: 92 },
     { name: "MySQL", proficiency: 90 },
     { name: "MongoDB", proficiency: 85 },
@@ -130,207 +130,165 @@ const skillsData = {
     { name: "Jira", proficiency: 86 },
     { name: "Postman", proficiency: 88 },
   ],
-  "Methodologies": [
+  Methodologies: [
     { name: "Agile", proficiency: 90 },
     { name: "Scrum", proficiency: 89 },
     { name: "Code Review", proficiency: 91 },
     { name: "Team Leadership", proficiency: 88 },
     { name: "System Design", proficiency: 87 },
   ],
-};
+}
 
-
-export default function AboutMe() {
+export function AboutSection() {
   return (
-    <section id="about-me" className="py-20 bg-gradient-to-b from-black to-gray-900">
-      <div className="container px-4 mx-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-              About Me
-            </span>
-          </h2>
-          {/* Profile Section */}
-          <div className="flex flex-col md:flex-row-reverse items-center gap-8 mb-16">
-            <div className="md:w-1/3">
-              <div className="relative w-64 h-64 mx-auto">
-                <Image
-                  src="/Josue.png"
-                  alt="Josue Luviano portrait"
-                  fill
-                  className="rounded-lg object-cover shadow-lg"
-                />
-              </div>
-            </div>
-            <div className="md:w-2/3">
-              <div className="prose prose-invert max-w-none text-center md:text-left">
-                {/* Mobile description */}
-                <p className="text-lg leading-relaxed md:hidden">
-                  I'm Josue Luviano, a Full Stack & AI Developer with 10+ years of experience building scalable web applications, cloud systems, and AI-powered solutions.
-                </p>
-                {/* Desktop description */}
-                <div className="hidden md:block">
-                  <p className="text-xl mb-4">
-                    <strong>Josue Luviano</strong>
-                  </p>
-                  <p className="mb-4">
-                    I design and deploy reliable full-stack products, optimize system performance, and integrate Large Language Models and automation into production-ready platforms used by modern teams.
-                  </p>
-                  <p className="mb-4">
-                    My experience spans frontend, backend, DevOps, and AI integrations, with a strong focus on clean architecture, team leadership, and measurable business impact.
-                  </p>
-                  <p className="mb-4">
-                    I am passionate about building products that are elegant, scalable, and practical for real-world customers across global markets.
-                  </p>
-                  <p>
-                    Let's <strong>connect</strong> to build intelligent, high-performance solutions that create real value.
-                  </p>
+    <div>
+      <h2 className="section-heading font-display">About Me</h2>
+      <p className="section-sub mb-12">Who I am and how I build products.</p>
+      <div className="flex flex-col md:flex-row-reverse items-center gap-10">
+        <div className="md:w-1/3">
+          <div className="relative mx-auto h-64 w-64 overflow-hidden rounded-2xl border border-white/10 shadow-glow">
+            <Image src="/Josue.png" alt="Josue Luviano portrait" fill className="object-cover" />
+          </div>
+        </div>
+        <div className="md:w-2/3 text-center md:text-left space-y-4 text-slate-300">
+          <p className="text-xl text-white font-semibold font-display">Josue Luviano</p>
+          <p>
+            I design and deploy reliable full-stack products, optimize system performance, and
+            integrate Large Language Models and automation into production-ready platforms used by
+            modern teams.
+          </p>
+          <p>
+            My experience spans frontend, backend, DevOps, and AI integrations, with a strong focus
+            on clean architecture, team leadership, and measurable business impact.
+          </p>
+          <p>
+            I am passionate about building products that are elegant, scalable, and practical for
+            real-world customers across global markets.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ExperienceSection() {
+  return (
+    <div>
+      <h2 className="section-heading font-display">Experience</h2>
+      <p className="section-sub mb-12">Career path across SaaS, AI, and cloud-native platforms.</p>
+      <div className="relative space-y-8">
+        <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-brand via-brand-blue to-transparent md:block" />
+        {timelineData.map((item, index) => (
+          <motion.div
+            key={item.id}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: index * 0.08 }}
+            viewport={{ once: true }}
+            className={`relative flex flex-col gap-6 md:flex-row ${
+              index % 2 === 0 ? "" : "md:flex-row-reverse"
+            }`}
+          >
+            <div className="glass-panel md:w-1/2 rounded-2xl p-6 transition hover:border-brand/40">
+              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10">
+                  <Image src={item.logo || "/placeholder.svg"} alt={item.company} fill sizes="96px" className="object-cover" />
+                </div>
+                <div className="text-center md:text-left">
+                  <h3 className="text-xl font-bold text-white">{item.role}</h3>
+                  <h4 className="text-brand-soft">{item.company}</h4>
+                  <div className="mt-2 space-y-1 text-sm text-slate-400">
+                    <div className="flex items-center justify-center gap-2 md:justify-start">
+                      <Calendar className="h-4 w-4" />
+                      <span>{item.period}</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2 md:justify-start">
+                      <MapPin className="h-4 w-4" />
+                      <span>{item.location}</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2 md:justify-start">
+                      <Building2 className="h-4 w-4" />
+                      <span>{item.type}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-
-          </div>
-
-          {/* Timeline Section */}
-          <div className="mb-20">
-            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                Experience              </span>
-            </h3>
-            <div className="relative" style={{ "--timeline-height": `${timelineData.length * 300}px` } as any}>
-              {/* Vertical Line (only visible on larger screens) */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-purple-500 to-pink-500 hidden md:block" style={{ height: `calc(${timelineData.length * 300}px - 4rem)` }}></div>
-
-              {/* Timeline Items */}
-              <div className="space-y-8">
-                {timelineData.map((item, index) => (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className={`flex flex-col ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-8 relative`}
+              <p className="mt-4 text-sm text-slate-300">{item.summary}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-300">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+                {item.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs text-brand-soft"
                   >
-                    {/* Content */}
-                    <div className="md:w-1/2 p-6 rounded-2xl border border-white/10 bg-gradient-to-br from-gray-950 via-gray-900 to-black shadow-2xl shadow-purple-950/20 transition duration-300 hover:-translate-y-1 hover:border-purple-400/40">
-                      <div className="flex flex-col md:flex-row items-center gap-4">
-                        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl shadow-lg shadow-purple-900/30 mb-4 md:mb-0 mx-auto md:mx-0">
-                          <Image
-                            src={item.logo || "/placeholder.svg"}
-                            alt={item.company}
-                            fill
-                            sizes="112px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="text-center md:text-left">
-                          <p className="text-xs uppercase tracking-[0.35em] text-purple-200/80">Experience</p>
-                          <h3 className="text-xl font-bold text-white">{item.role}</h3>
-                          <h4 className="text-lg text-purple-400">{item.company}</h4>
-                          <div className="flex items-center justify-center md:justify-start gap-2 text-gray-400 mt-1">
-                            <Calendar className="w-4 h-4" />
-                            <span className="text-sm">{item.period}</span>
-                          </div>
-                          <div className="flex items-center justify-center md:justify-start gap-2 text-gray-400">
-                            <MapPin className="w-4 h-4" />
-                            <span className="text-sm">{item.location}</span>
-                          </div>
-                          <div className="flex items-center justify-center md:justify-start gap-2 text-gray-400">
-                            <Building2 className="w-4 h-4" />
-                            <span className="text-sm">{item.type}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <p className="mt-4 text-sm text-gray-300/90 text-center md:text-left">{item.summary}</p>
-                      {item.highlights && item.highlights.length > 0 && (
-                        <ul className="mt-4 space-y-2 text-sm text-gray-200/90 list-disc pl-5 text-left">
-                          {item.highlights.map((highlight) => (
-                            <li key={highlight}>{highlight}</li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.skills.length > 0 && (
-                        <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-4">
-                          {item.skills.map((skill, skillIndex) => (
-                            <span
-                              key={skillIndex}
-                              className="px-3 py-1 text-sm rounded-full bg-gradient-to-r from-purple-500/10 to-pink-500/10 text-purple-300 border border-purple-500/20"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Timeline Point (hidden on mobile) */}
-                    <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full hidden md:block"></div>
-
-                    {/* Timeline Connector (hidden on mobile) */}
-                    {index < timelineData.length && (
-                      <motion.div
-                        initial={{ height: 0 }}
-                        whileInView={{ height: index != timelineData.length - 1 ? "calc(100% + 50px)" : "100%" }}
-                        transition={{ duration: 0.5, delay: (index + 1) * 0.1 }}
-                        className="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-purple-500 to-pink-500 hidden md:block"
-                        style={{ top: "0", height: "100px" }}
-                      ></motion.div>
-                    )}
-                  </motion.div>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
-          </div>
+            <div className="absolute left-1/2 top-8 hidden h-3 w-3 -translate-x-1/2 rounded-full bg-brand shadow-glow-sm md:block" />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
-          {/* Skills Section */}
-          <div>
-            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                Skills
-              </span>
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Object.entries(skillsData).map(([category, skills]) => (
-                <div 
-                  key={category} 
-                  className="p-6 bg-gradient-to-br from-gray-900/50 to-gray-950/30 rounded-2xl backdrop-blur-sm border border-gray-800/50 hover:border-purple-500/30 transition-colors duration-300 min-h-[420px] flex flex-col"
-                >
-                  <h4 className="text-lg font-bold mb-6 text-purple-400 text-center md:text-left">{category}</h4>
-                  <div className="flex-1 overflow-y-auto space-y-3 pr-2 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-gray-800/20 [&::-webkit-scrollbar-thumb]:bg-purple-500/30 [&::-webkit-scrollbar-thumb]:rounded-full">
-                    {skills.map((skill) => (
-                      <SkillBar key={skill.name} name={skill.name} proficiency={skill.proficiency} />
-                    ))}
-                  </div>
-                </div>
+export function SkillsSection() {
+  return (
+    <div>
+      <h2 className="section-heading font-display">Skills</h2>
+      <p className="section-sub mb-12">Depth across the stack, from UI to AI inference pipelines.</p>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {Object.entries(skillsData).map(([category, skills]) => (
+          <div key={category} className="glass-panel min-h-[360px] rounded-2xl p-6 flex flex-col">
+            <h4 className="mb-5 text-center text-lg font-bold text-brand-soft md:text-left">
+              {category}
+            </h4>
+            <div className="flex-1 space-y-3 overflow-y-auto pr-1">
+              {skills.map((skill) => (
+                <SkillBar key={skill.name} name={skill.name} proficiency={skill.proficiency} />
               ))}
             </div>
           </div>
-        </motion.div>
+        ))}
       </div>
-    </section>
+    </div>
   )
 }
 
 function SkillBar({ name, proficiency }: { name: string; proficiency: number }) {
   return (
-    <div className="mb-2">
-      <div className="flex justify-between mb-1.5 items-center gap-2">
-        <span className="text-sm text-gray-300 font-medium truncate flex-1">{name}</span>
-        <span className="text-xs text-purple-300 font-semibold whitespace-nowrap">{proficiency}%</span>
+    <div>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <span className="truncate text-sm font-medium text-slate-300">{name}</span>
+        <span className="whitespace-nowrap text-xs font-semibold text-brand-soft">{proficiency}%</span>
       </div>
-      <div className="h-1.5 bg-gray-700/50 rounded-full overflow-hidden">
+      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${proficiency}%` }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+          className="h-full rounded-full bg-gradient-to-r from-brand to-brand-blue"
         />
+      </div>
+    </div>
+  )
+}
+
+export default function AboutMe() {
+  return (
+    <div className="space-y-24">
+      <AboutSection />
+      <div id="experience">
+        <ExperienceSection />
+      </div>
+      <div id="skills">
+        <SkillsSection />
       </div>
     </div>
   )

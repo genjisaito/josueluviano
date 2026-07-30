@@ -4,33 +4,41 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 230 25% 4%;
+    --foreground: 210 40% 98%;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --card: 230 20% 8%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 230 20% 8%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    --primary: 252 100% 69%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 230 18% 12%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 230 16% 14%;
+    --muted-foreground: 215 16% 65%;
 
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 252 80% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --border: 230 16% 16%;
+    --input: 230 16% 16%;
+    --ring: 252 100% 69%;
+
+    --radius: 0.75rem;
+
+    --brand: #7b61ff;
+    --brand-blue: #5b8cff;
+    --navy: #05070a;
+    --navy-elevated: #0b0f1a;
+    --glow: rgba(123, 97, 255, 0.45);
   }
 }
 
@@ -38,88 +46,141 @@
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[hsl(var(--background))] text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 54% 42% at 64% 22%, rgba(68, 52, 190, 0.15), transparent 68%),
+      radial-gradient(ellipse 45% 34% at 18% 8%, rgba(33, 73, 146, 0.08), transparent 70%),
+      linear-gradient(180deg, #060b19 0%, #07101f 48%, #060b17 100%);
+    background-attachment: fixed;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   }
 }
 
-/* Custom scrollbar styles */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 40%, #60a5fa 100%);
+  }
+
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(15, 28, 53, 0.8), rgba(8, 17, 34, 0.72));
+    border: 1px solid rgba(132, 161, 211, 0.16);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 18px 70px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  }
+
+  .glow-icon {
+    box-shadow: 0 0 20px rgba(123, 97, 255, 0.55), 0 0 40px rgba(123, 97, 255, 0.2);
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-center text-white;
+  }
+
+  .section-sub {
+    @apply mt-3 text-center text-slate-400 max-w-2xl mx-auto;
+  }
+}
+
+@layer components {
+  .site-shell {
+    width: calc(100% - clamp(2.25rem, 10vw, 11rem));
+    margin-inline: auto;
+  }
+
+  .hero-network {
+    background-image:
+      linear-gradient(31deg, transparent 0 49.8%, rgba(106, 110, 237, 0.12) 50%, transparent 50.2%),
+      linear-gradient(-34deg, transparent 0 49.85%, rgba(92, 121, 224, 0.1) 50%, transparent 50.15%);
+    background-size: 470px 310px, 520px 360px;
+    background-position: 49% 30%, 65% 46%;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 84%, transparent 100%);
+  }
+
+  .tech-frame {
+    position: relative;
+    border: 1px solid rgba(126, 151, 194, 0.15);
+    background: linear-gradient(135deg, rgba(12, 24, 45, 0.58), rgba(6, 14, 28, 0.42));
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.018);
+  }
+
+  .tech-frame::before,
+  .tech-frame::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(#7e96bc, #7e96bc) left top / 7px 1px no-repeat,
+      linear-gradient(#7e96bc, #7e96bc) left top / 1px 7px no-repeat,
+      linear-gradient(#7e96bc, #7e96bc) right top / 7px 1px no-repeat,
+      linear-gradient(#7e96bc, #7e96bc) right top / 1px 7px no-repeat;
+    opacity: 0.62;
+  }
+
+  .tech-frame::after {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-shell {
+    width: calc(100% - clamp(2rem, 7vw, 4rem));
+  }
+}
+
+@media (max-width: 639px) {
+  .site-shell {
+    width: calc(100% - 2rem);
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #05070a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #8b5cf6, #ec4899);
+  background: linear-gradient(to bottom, #7b61ff, #5b8cff);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #7c3aed, #db2777);
+  background: linear-gradient(to bottom, #6a4dff, #4a7aef);
 }
 
-/* For Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #8b5cf6 #1a1a1a;
+  scrollbar-color: #7b61ff #05070a;
 }
 
-@keyframes glitch {
-  0% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(-5px, 0);
-  }
-  20% {
-    clip-path: inset(15% 0 65% 0);
-    transform: translate(5px, 0);
-  }
-  40% {
-    clip-path: inset(45% 0 40% 0);
-    transform: translate(-5px, 0);
-  }
-  60% {
-    clip-path: inset(25% 0 60% 0);
-    transform: translate(5px, 0);
-  }
-  80% {
-    clip-path: inset(55% 0 30% 0);
-    transform: translate(-5px, 0);
-  }
-  100% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(0);
-  }
+@keyframes float-pane {
+  0%, 100% { transform: translateY(0) rotateX(12deg) rotateY(-18deg); }
+  50% { transform: translateY(-14px) rotateX(14deg) rotateY(-16deg); }
 }
 
-.glitch {
-  animation: glitch 1s infinite;
-  position: relative;
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(8px, -12px, 0); }
 }
-
-.glitch::before {
-  left: 2px;
-  text-shadow: -2px 0 #8b5cf6;
-  clip: rect(24px, 550px, 90px, 0);
-  animation: glitch-anim 2s infinite linear alternate-reverse;
-}
-
-.glitch::after {
-  left: -2px;
-  text-shadow: -2px 0 #ec4899;
-  clip: rect(85px, 550px, 140px, 0);
-  animation: glitch-anim 2s infinite linear alternate-reverse;
-}
-

@@ -1,60 +1,56 @@
 "use client"
 
 import type React from "react"
-import Image from 'next/image';
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Github, Linkedin } from "lucide-react"
-import { Link as ScrollLink } from "react-scroll"
+import { ArrowRight, Github, Linkedin } from "lucide-react"
 import Navbar from "@/components/navbar"
 import SocialIcon from "@/components/social-icon"
-import { Button } from "@/components/ui/button"
-import AboutMe from "@/components/about-me"
 import Loading from "@/components/loading"
-import InteractiveShapes from "@/components/InteractiveShapes"
-import AnimatedBoxes from "@/components/AnimatedBoxes"
+import StatsBar from "@/components/stats-bar"
+import TechStack from "@/components/tech-stack"
+import GlassPanes from "@/components/glass-panes"
+import Specializations from "@/components/specializations"
+import { AboutSection, ExperienceSection, SkillsSection } from "@/components/about-me"
+
 const CONTACT_EMAIL = "bluesky.lion02@gmail.com"
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`
 
 export default function Home() {
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" })
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
+  }
 
   useEffect(() => {
     setMounted(true)
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 2000) // Show loading for 2 seconds
-
+    const timer = setTimeout(() => setLoading(false), 1600)
     return () => clearTimeout(timer)
   }, [])
 
   if (!mounted) return null
   if (loading) return <Loading />
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const { name, email, message } = formData;
-
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const { name, email, message } = formData
     const params = new URLSearchParams({
       view: "cm",
       fs: "1",
       to: CONTACT_EMAIL,
       su: `Portfolio Inquiry from ${name}`,
       body: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    });
+    })
+    window.open(`https://mail.google.com/mail/?${params.toString()}`, "_blank", "noopener,noreferrer")
+  }
 
-    window.open(`https://mail.google.com/mail/?${params.toString()}`, "_blank", "noopener,noreferrer");
-  };
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  }
+
   const cardsData = [
     {
       id: 1,
@@ -96,7 +92,7 @@ export default function Home() {
         "Optimized audio playback and media management features.",
         "Improved responsive design and overall application performance.",
       ],
-      tags: ["Next.js", "TypeScript", "JavaScript", "Node.js", "Python", "FastAPI", "Demucs", "PostgreSQL", "Redis", "REST API", "JWT", "AWS", "Docker", "Git", "GitHub"],
+      tags: ["Next.js", "TypeScript", "Node.js", "Python", "FastAPI", "Demucs", "PostgreSQL", "Redis", "AWS", "Docker"],
     },
     {
       id: 4,
@@ -110,7 +106,7 @@ export default function Home() {
         "Built user history and download management features.",
         "Optimized frontend performance and enhanced the overall user experience.",
       ],
-      tags: ["React.js", "Node.js", "Express.js", "Python", "FastAPI", "PyTorch", "Generative AI", "PostgreSQL", "Redis", "REST API", "JWT", "AWS", "Docker", "Git"],
+      tags: ["React.js", "Node.js", "Python", "FastAPI", "PyTorch", "Generative AI", "PostgreSQL", "Redis", "AWS"],
     },
     {
       id: 5,
@@ -152,7 +148,7 @@ export default function Home() {
         "Improved dashboard usability and overall user experience.",
         "Collaborated on feature enhancements to increase platform performance and reliability.",
       ],
-      tags: ["React.js", "TypeScript", "JavaScript", "Node.js", "Python", "FastAPI"],
+      tags: ["React.js", "TypeScript", "Node.js", "Python", "FastAPI"],
     },
     {
       id: 8,
@@ -168,274 +164,271 @@ export default function Home() {
       ],
       tags: ["React.js", "Node.js", "Express.js", "Python", "FastAPI"],
     },
-  ];
-  return (
-    <div className="min-h-screen bg-black text-white overflow-hidden">
-      <Navbar />
-      <InteractiveShapes />
+  ]
 
-      {/* Hero Section with Animated Boxes */}
-      <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
-        <AnimatedBoxes />
-        <div className="container relative z-10 px-4 mx-auto">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+  return (
+    <div className="min-h-screen text-white overflow-x-hidden">
+      <Navbar />
+
+      {/* Hero — left intro / center glass panes / right specializations */}
+      <section id="home" className="relative overflow-hidden pb-8 pt-28 md:pb-10 md:pt-36">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="hero-network absolute inset-0 opacity-45" />
+          <div className="absolute left-[4%] top-[16%] h-72 w-72 rounded-full bg-[#274071]/10 blur-[120px]" />
+          <div className="absolute right-[12%] top-[22%] h-80 w-80 rounded-full bg-[#4123bd]/15 blur-[120px]" />
+          <span className="absolute left-[50%] top-[28%] h-1.5 w-1.5 rounded-full bg-[#c7b7ff] shadow-[0_0_10px_#7963ff]" />
+          <span className="absolute left-[49.7%] top-[65%] h-1.5 w-1.5 rounded-full bg-[#6284ff] shadow-[0_0_10px_#5577ff]" />
+          <span className="absolute right-[28%] top-[68%] h-1.5 w-1.5 rounded-full bg-[#795cff] shadow-[0_0_12px_#6b4cff]" />
+        </div>
+
+        <div className="site-shell relative z-10">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] xl:grid-cols-[1.35fr_0.85fr_0.72fr] xl:gap-7">
+            {/* Left: introduction */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center lg:text-left"
+              transition={{ duration: 0.7 }}
+              className="max-w-[700px]"
             >
-              <h1 className="whitespace-nowrap text-[clamp(1.75rem,5vw,3.75rem)] font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
-                Hey! It's Josue Luviano
-              </h1>
-              <div className="text-lg md:text-xl mb-8 text-gray-300 space-y-4">
-                <p>
-                  Senior Full-Stack Developer with 10+ years of experience designing, developing, and delivering scalable web applications, enterprise SaaS platforms, and cloud-native solutions.
-                </p>
-                <p>
-                  Proven ability to lead engineering teams and apply AI integration, workflow automation, and Large Language Model (LLM) technologies to enhance modern software products.
-                </p>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#38445b]/50 bg-[#152038]/50 px-3 py-1.5 text-xs text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                Senior Full-Stack Developer
               </div>
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-                <ScrollLink to="work" smooth={true} duration={500}>
-                  <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg shadow-purple-500/20">
-                    View Projects
-                  </Button>
-                </ScrollLink>
-                <ScrollLink to="contact" smooth={true} duration={500}>
-                  <Button
-                    variant="outline"
-                    className="bg-transparent border-2 border-purple-500 text-white hover:bg-purple-500 hover:text-white transition-all duration-300"
-                  >
-                    Contact Me
-                  </Button>
-                </ScrollLink>
+
+              <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl xl:text-[3.2rem] 2xl:text-[3.45rem]">
+                Hi, I&apos;m <span className="text-gradient">Josue Luviano.</span>
+              </h1>
+
+              <p className="mt-6 max-w-[580px] text-base leading-relaxed text-slate-300 md:text-lg xl:text-xl">
+                I build scalable web applications and AI-powered solutions that solve real-world problems.
+              </p>
+              <p className="mt-3 max-w-[600px] text-sm leading-relaxed text-slate-400 md:text-base xl:text-lg">
+                10+ years of experience designing, developing, and delivering production-grade SaaS platforms and AI
+                systems.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <button
+                  onClick={() => scrollTo("projects")}
+                  className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#b34cff] to-[#403dff] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_26px_rgba(117,72,255,0.36)] transition hover:brightness-110 md:px-7"
+                >
+                  View My Work
+                  <ArrowRight size={16} />
+                </button>
+                <button
+                  onClick={() => scrollTo("contact")}
+                  className="inline-flex items-center gap-3 rounded-lg border border-[#39445a] bg-[#08101e]/30 px-6 py-3.5 text-sm font-medium text-slate-300 transition hover:border-brand hover:bg-brand/10 hover:text-white md:px-7"
+                >
+                  Let&apos;s Connect
+                  <ArrowRight size={16} />
+                </button>
               </div>
             </motion.div>
 
+            {/* Center: glass panes visual */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.1 }}
-              className="flex justify-center lg:justify-end"
+              className="flex items-center justify-center"
             >
-              <div className="relative w-full max-w-sm rounded-[28px] border border-white/10 bg-white/5 p-3 shadow-2xl shadow-purple-950/40 backdrop-blur-xl">
-                <div className="absolute -inset-1 rounded-[30px] bg-gradient-to-r from-purple-500/20 via-pink-500/15 to-red-500/20 blur-xl" />
-                <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-black/70">
-                  <Image
-                    src="/Josue Luviano.png"
-                    alt="Josue Luviano portrait"
-                    width={480}
-                    height={620}
-                    priority
-                    className="h-[420px] w-full object-cover md:h-[520px]"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent p-5">
-                    <p className="text-xs uppercase tracking-[0.35em] text-purple-200/90">Featured Photo</p>
-                    <p className="mt-1 text-lg font-semibold text-white">Josue Luviano Portrait</p>
-                    <p className="text-sm text-gray-200/90">A polished visual introduction for the portfolio homepage.</p>
-                  </div>
-                </div>
-              </div>
+              <GlassPanes />
             </motion.div>
+
+            {/* Right: specializations */}
+            <motion.div
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.18 }}
+              className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-xl xl:col-span-1 xl:mx-0 xl:max-w-none xl:pl-2"
+            >
+              <Specializations />
+            </motion.div>
+          </div>
+
+          <div className="mt-12 md:mt-14">
+            <StatsBar />
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 bg-gradient-to-b from-black to-gray-900">
-        <div className="container px-4 mx-auto">
-          <AboutMe />
+      <TechStack />
+
+      <section id="about" className="py-20">
+        <div className="site-shell">
+          <AboutSection />
         </div>
       </section>
 
-      {/* Education Section */}
-      <section id="education" className="py-20 border-y border-white/5 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.08),_transparent_30%),linear-gradient(180deg,#040404_0%,#08090d_50%,#030507_100%)]">
-        <div className="container px-4 mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                Education
-              </span>
-            </h2>
-            <div className="mx-auto flex max-w-6xl flex-col gap-8">
-              <div className="grid gap-8 md:grid-cols-1">
-                <article className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(17,24,39,0.98),rgba(8,10,16,0.98),rgba(30,27,75,0.95))] p-8 shadow-[0_24px_60px_-20px_rgba(168,85,247,0.45)] transition duration-300 hover:-translate-y-1 hover:border-purple-400/50">
-                  <div className="absolute -top-16 right-10 h-32 w-32 rounded-full bg-purple-500/12 blur-3xl" />
-                  <div className="absolute bottom-0 left-0 h-24 w-24 rounded-full bg-pink-500/10 blur-3xl" />
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-400/80 to-transparent" />
-                  <div className="relative flex flex-col gap-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-purple-100">Master's Degree</span>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-gray-200">09/2014 – 08/2016</span>
-                    </div>
-                    <div className="space-y-2">
-                      <h4 className="text-2xl font-semibold text-white">Master of Computer Engineering</h4>
-                      <p className="text-sm uppercase tracking-[0.25em] text-purple-200/80">Hong Kong | The University of Hong Kong</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-purple-200/80">Master's Thesis</p>
-                      <p className="mt-2 text-lg font-medium leading-relaxed text-white">
-                        Design and Evaluation of a Machine Learning–Based Real-Time Data Prediction and Decision Support System
-                      </p>
-                    </div>
-                  </div>
-                </article>
-                <article className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(17,24,39,0.98),rgba(8,10,16,0.98),rgba(88,28,135,0.95))] p-8 shadow-[0_24px_60px_-20px_rgba(236,72,153,0.35)] transition duration-300 hover:-translate-y-1 hover:border-pink-400/50">
-                  <div className="absolute -top-16 left-8 h-32 w-32 rounded-full bg-pink-500/12 blur-3xl" />
-                  <div className="absolute bottom-0 right-0 h-28 w-28 rounded-full bg-purple-500/10 blur-3xl" />
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-400/80 to-transparent" />
-                  <div className="relative flex flex-col gap-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="rounded-full border border-pink-400/30 bg-pink-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-pink-100">Bachelor's Degree</span>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-gray-200">09/2011 – 05/2014</span>
-                    </div>
-                    <div className="space-y-2">
-                      <h4 className="text-2xl font-semibold text-white">Bachelor of Computer Engineering</h4>
-                      <p className="text-sm uppercase tracking-[0.25em] text-pink-200/80">Hong Kong | The University of Hong Kong</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-pink-200/80">Bachelor's Thesis</p>
-                      <p className="mt-2 text-lg font-medium leading-relaxed text-white">
-                        Design and Implementation of a Web-Based Remote Monitoring System Using Embedded Sensors
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </motion.div>
+      <section id="experience" className="py-20">
+        <div className="site-shell">
+          <ExperienceSection />
         </div>
       </section>
 
-      {/* Work Section */}
-      <section id="work" className="py-20 bg-gradient-to-b from-gray-900 to-black">
-        <div className="container px-4 mx-auto">
+      <section id="projects" className="py-20">
+        <div className="site-shell">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                What I've Built
-              </span>
-            </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <h2 className="section-heading font-display">Projects</h2>
+            <p className="section-sub mb-12">Production platforms I&apos;ve designed, built, and shipped.</p>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               {cardsData.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.tags}
-                  image={project.image}
-                  site={project.site}
-                  highlights={project.highlights}
-                />
+                <ProjectCard key={project.id} {...project} />
               ))}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-black">
-        <div className="container px-4 mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
-                Contact Me
-              </span>
-            </h2>
-            <div className="max-w-3xl mx-auto">
-              <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
-                <div className="mb-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-center">
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-purple-200/80">Email</p>
-                  <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-lg font-semibold text-purple-300 hover:text-purple-200">
-                    {CONTACT_EMAIL}
-                  </a>
-                </div>
-                <form className="space-y-4" onSubmit={handleSubmit}>
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-400">
-                      Name
-                    </label>
-                    <input
-                      placeholder="Please enter your name"
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name || ""}
-                      onChange={handleChange}
-                      className="mt-1 block w-full rounded-md bg-gray-800 border-gray-700 text-white px-4 py-3"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-400">
-                      Email
-                    </label>
-                    <input
-                      placeholder="Enter your email"
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email || ""}
-                      onChange={handleChange}
-                      className="mt-1 block w-full rounded-md bg-gray-800 border-gray-700 text-white px-4 py-3"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-400">
-                      Message
-                    </label>
-                    <textarea
-                      placeholder="Enter your message here"
-                      id="message"
-                      name="message"
-                      rows={4}
-                      value={formData.message || ""}
-                      onChange={handleChange}
-                      className="mt-1 block w-full rounded-md bg-gray-800 border-gray-700 text-white px-4 py-3"
-                      required
-                    ></textarea>
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-md"
-                  >
-                    Send Message
-                  </button>
-                </form>
-
-              </div>
-            </div>
-          </motion.div>
+      <section id="skills" className="py-20">
+        <div className="site-shell">
+          <SkillsSection />
         </div>
       </section>
 
-      {/* Footer with Social Links */}
-      <footer className="py-12 bg-gradient-to-t from-gray-900 to-black">
-        <div className="container px-4 mx-auto">
-          <div className="flex flex-wrap justify-center gap-6 mb-8">
+      <section id="education" className="py-20">
+        <div className="site-shell">
+          <h2 className="section-heading font-display">Education</h2>
+          <p className="section-sub mb-12">Academic foundation in computer engineering.</p>
+          <div className="mx-auto flex max-w-4xl flex-col gap-6">
+            <article className="glass-panel relative overflow-hidden rounded-2xl p-8">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-brand-soft">
+                  Master&apos;s Degree
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-slate-300">
+                  09/2014 – 08/2016
+                </span>
+              </div>
+              <h4 className="mt-4 text-2xl font-semibold text-white">Master of Computer Engineering</h4>
+              <p className="mt-1 text-sm uppercase tracking-[0.2em] text-brand-soft/80">
+                Hong Kong | The University of Hong Kong
+              </p>
+              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-soft/80">Master&apos;s Thesis</p>
+                <p className="mt-2 text-lg font-medium leading-relaxed text-white">
+                  Design and Evaluation of a Machine Learning–Based Real-Time Data Prediction and Decision Support System
+                </p>
+              </div>
+            </article>
+
+            <article className="glass-panel relative overflow-hidden rounded-2xl p-8">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-blue to-transparent" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="rounded-full border border-brand-blue/30 bg-brand-blue/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-sky-200">
+                  Bachelor&apos;s Degree
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-slate-300">
+                  09/2011 – 05/2014
+                </span>
+              </div>
+              <h4 className="mt-4 text-2xl font-semibold text-white">Bachelor of Computer Engineering</h4>
+              <p className="mt-1 text-sm uppercase tracking-[0.2em] text-sky-200/80">
+                Hong Kong | The University of Hong Kong
+              </p>
+              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-200/80">Bachelor&apos;s Thesis</p>
+                <p className="mt-2 text-lg font-medium leading-relaxed text-white">
+                  Design and Implementation of a Web-Based Remote Monitoring System Using Embedded Sensors
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="py-20">
+        <div className="site-shell">
+          <h2 className="section-heading font-display">Contact</h2>
+          <p className="section-sub mb-12">Let&apos;s build something exceptional together.</p>
+          <div className="mx-auto max-w-2xl">
+            <div className="glass-panel rounded-2xl p-6 md:p-8">
+              <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-soft/80">Email</p>
+                <a
+                  href={GMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-lg font-semibold text-brand-soft hover:text-white"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-slate-400">
+                    Name
+                  </label>
+                  <input
+                    placeholder="Please enter your name"
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-slate-400">
+                    Email
+                  </label>
+                  <input
+                    placeholder="Enter your email"
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-slate-400">
+                    Message
+                  </label>
+                  <textarea
+                    placeholder="Enter your message here"
+                    id="message"
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-gradient-to-r from-brand to-brand-blue py-3 font-semibold text-white shadow-glow transition hover:brightness-110"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/5 py-12">
+        <div className="site-shell">
+          <div className="mb-8 flex flex-wrap justify-center gap-6">
             <SocialIcon icon={<Github />} href="https://github.com/ironman0801" label="GitHub" />
             <SocialIcon icon={<Linkedin />} href="https://www.linkedin.com/in/josue-luviano-codelover/" label="LinkedIn" />
           </div>
-          <div className="text-center text-gray-500 text-sm">
+          <div className="text-center text-sm text-slate-500">
             <p>© {new Date().getFullYear()} Josue Luviano. All rights reserved.</p>
-            <ContactEmail />
+            <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-brand-soft hover:text-white">
+              {CONTACT_EMAIL}
+            </a>
           </div>
         </div>
       </footer>
@@ -443,53 +436,68 @@ export default function Home() {
   )
 }
 
-const ProjectCard = ({ title, description, tags, image, site, highlights }) => {
+function ProjectCard({
+  title,
+  description,
+  tags,
+  image,
+  site,
+  highlights,
+}: {
+  title: string
+  description: string
+  tags: string[]
+  image: string
+  site?: string
+  highlights?: string[]
+}) {
   return (
-    <article className="group rounded-3xl border border-white/10 bg-gradient-to-br from-gray-950 via-gray-900 to-black p-6 shadow-2xl shadow-purple-950/20 transition duration-300 hover:-translate-y-1 hover:border-purple-400/50">
+    <article className="glass-panel group rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 md:p-6">
       {site ? (
-        <a href={site} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+        <a href={site} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-white/10 bg-black/40">
           <img src={image} alt={title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         </a>
       ) : (
-        <div className="block overflow-hidden rounded-2xl border border-white/10 bg-black/40">
-          <img src={image} alt={title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40">
+          <img src={image} alt={title} className="h-52 w-full object-cover" />
         </div>
       )}
       <div className="mt-5 flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-purple-200/80">Key Project</p>
-          <h3 className="mt-2 text-2xl font-semibold text-white">{title}</h3>
+          <p className="text-xs uppercase tracking-[0.25em] text-brand-soft/80">Key Project</p>
+          <h3 className="mt-1 text-2xl font-semibold text-white">{title}</h3>
         </div>
-        <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-purple-100">Featured</span>
+        <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-brand-soft">
+          Featured
+        </span>
       </div>
-      <p className="mt-4 text-gray-300/90 leading-relaxed">{description}</p>
+      <p className="mt-3 leading-relaxed text-slate-300">{description}</p>
       {highlights && highlights.length > 0 && (
-        <ul className="mt-4 space-y-2 text-sm text-gray-100/90 list-disc pl-5">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-300">
           {highlights.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
-        {tags.map((tag, index) => (
-          <span key={index} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.25em] text-purple-100">{tag}</span>
+        {tags.map((tag) => (
+          <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-brand-soft">
+            {tag}
+          </span>
         ))}
       </div>
       {site && (
         <div className="mt-6 border-t border-white/10 pt-4">
-          <a href={site} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 transition hover:opacity-95">Open Project</a>
+          <a
+            href={site}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full bg-gradient-to-r from-brand to-brand-blue px-4 py-2 text-sm font-semibold text-white shadow-glow-sm transition hover:brightness-110"
+          >
+            Open Project
+          </a>
         </div>
       )}
     </article>
-  );
-};
-
-function ContactEmail() {
-  return (
-    <div className="mt-2">
-      <a href={GMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">
-        {CONTACT_EMAIL}
-      </a>
-    </div>
   )
 }

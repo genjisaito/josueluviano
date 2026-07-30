@@ -1,48 +1,52 @@
 "use client"
 
 import type React from "react"
-
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, Github, Linkedin } from "lucide-react"
+import { Menu, X, Github, Linkedin, FileText, Download } from "lucide-react"
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState("Home")
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
+      setScrolled(window.scrollY > 10)
+
+      const sections = navLinks.map((l) => l.href.replace("#", ""))
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i])
+        if (el && el.getBoundingClientRect().top <= 120) {
+          setActive(navLinks[i].name)
+          break
+        }
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    handleScroll()
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Education", href: "#education" },
-    { name: "Work", href: "#work" },
-    { name: "Contact", href: "#contact" },
-  ]
-
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string, name: string) => {
     e.preventDefault()
     const targetId = href.replace("#", "")
     const elem = document.getElementById(targetId)
     elem?.scrollIntoView({ behavior: "smooth" })
+    setActive(name)
     setIsOpen(false)
-  }
-
-  const iconVariants = {
-    initial: { scale: 1 },
-    hover: { scale: 1.2, rotate: 5 },
   }
 
   return (
@@ -50,123 +54,118 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-black/80 backdrop-blur-md py-3" : "bg-transparent py-5"
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
+        scrolled ? "border-[#22304b]/70 bg-[#060b18]/88 py-3 backdrop-blur-xl" : "border-[#1a263e] bg-[#060b18]/74 py-4 backdrop-blur-md"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-        <Link href="#home" className="text-2xl font-bold text-white" onClick={(e) => scrollToSection(e, "#home")}>Josue Luviano<span className="text-red-500">.</span>
+      <div className="site-shell flex items-center justify-between gap-4">
+        <Link
+          href="#home"
+          className="text-xl md:text-2xl font-display font-bold text-white shrink-0"
+          onClick={(e) => scrollToSection(e, "#home", "Home")}
+        >
+          Josue Luviano<span className="text-[#ff3b3b]">.</span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-6 items-center">
+        <div className="hidden xl:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-gray-300 hover:text-white transition-colors duration-300 relative group"
-              onClick={(e) => scrollToSection(e, link.href)}
+              className={`relative text-sm transition-colors duration-300 ${
+                active === link.name ? "text-white" : "text-slate-400 hover:text-white"
+              }`}
+              onClick={(e) => scrollToSection(e, link.href, link.name)}
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+              {active === link.name && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="absolute -bottom-[18px] left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-[#ad56ff] to-[#5b6cff]"
+                />
+              )}
             </a>
           ))}
-          
-          <motion.a
-            href="https://github.com/ironman0801"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-white transition-colors duration-300"
-            aria-label="GitHub"
-            variants={iconVariants}
-            initial="initial"
-            whileHover="hover"
-          >
-            <Github size={24} />
-          </motion.a>
-          <motion.a
-            href="https://www.linkedin.com/in/josue-luviano-codelover/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-300 hover:text-white transition-colors duration-300"
-            aria-label="LinkedIn"
-            variants={iconVariants}
-            initial="initial"
-            whileHover="hover"
-          >
-            <Linkedin size={24} />
-          </motion.a>
         </div>
 
-        {/* Mobile Navigation Toggle */}
-        <div className="md:hidden flex items-center space-x-4">
-          
-          <motion.a
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <a
             href="https://github.com/ironman0801"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-300 hover:text-white transition-colors duration-300"
+            className="text-slate-400 hover:text-white transition-colors p-1.5"
             aria-label="GitHub"
-            variants={iconVariants}
-            initial="initial"
-            whileHover="hover"
           >
-            <Github size={24} />
-          </motion.a>
-          <motion.a
+            <Github size={18} />
+          </a>
+          <a
             href="https://www.linkedin.com/in/josue-luviano-codelover/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-300 hover:text-white transition-colors duration-300"
+            className="text-slate-400 hover:text-white transition-colors p-1.5"
             aria-label="LinkedIn"
-            variants={iconVariants}
-            initial="initial"
-            whileHover="hover"
           >
-            <Linkedin size={24} />
-          </motion.a>
-          <button className="text-white focus:outline-none" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            <Linkedin size={18} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/josue-luviano-codelover/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-white transition-colors p-1.5"
+            aria-label="Resume document"
+          >
+            <FileText size={18} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/josue-luviano-codelover/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand/60 bg-transparent px-3.5 py-1.5 text-sm text-white hover:bg-brand/10 hover:shadow-glow-sm transition-all"
+          >
+            Resume
+            <Download size={14} />
+          </a>
         </div>
+
+        <button
+          className="p-1 text-white focus:outline-none xl:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
-      {/* Mobile Navigation Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-black/95 backdrop-blur-md"
+            transition={{ duration: 0.25 }}
+            className="border-b border-white/5 bg-[#05070a]/95 backdrop-blur-xl xl:hidden"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.1, duration: 0.2 }}
-              className="container mx-auto px-4 py-4"
-            >
-              {navLinks.map((link, index) => (
-                <motion.div
+            <div className="site-shell flex flex-col gap-1 py-4">
+              {navLinks.map((link) => (
+                <a
                   key={link.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center mb-4"
+                  href={link.href}
+                  className={`py-2.5 text-base ${active === link.name ? "text-brand" : "text-slate-300"}`}
+                  onClick={(e) => scrollToSection(e, link.href, link.name)}
                 >
-                  <a
-                    href={link.href}
-                    className="text-gray-300 hover:text-white py-2 transition-colors duration-300 text-lg"
-                    onClick={(e) => scrollToSection(e, link.href)}
-                  >
-                    {link.name}
-                  </a>
-                </motion.div>
+                  {link.name}
+                </a>
               ))}
-            </motion.div>
+              <a
+                href="https://www.linkedin.com/in/josue-luviano-codelover/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex w-fit items-center gap-2 rounded-lg border border-brand/60 px-4 py-2 text-sm text-white"
+              >
+                <Download size={14} />
+                Resume
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
