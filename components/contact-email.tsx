@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = "bluesky.lion02@gmail.com"
+const CONTACT_EMAIL = "josueluviano012@gmail.com"
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`
 
 export default function ContactEmail() {

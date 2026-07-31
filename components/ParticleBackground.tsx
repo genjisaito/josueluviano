@@ -21,65 +21,56 @@ const ParticleBackground = () => {
         enable: false,
         zIndex: 0,
       },
-      fpsLimit: 120,
+      fpsLimit: 60,
       interactivity: {
         events: {
           onClick: {
-            enable: true,
-            mode: "push",
+            enable: false,
           },
           onHover: {
-            enable: true,
-            mode: "repulse",
+            enable: false,
           },
           resize: true,
-        },
-        modes: {
-          push: {
-            quantity: 4,
-          },
-          repulse: {
-            distance: 200,
-            duration: 0.4,
-          },
         },
       },
       particles: {
         color: {
-          value: ["#8B5CF6", "#EC4899"], // Purple to Pink
+          value: ["#ffffff", "#b9a7ff", "#8b7cff", "#67a3ff"],
         },
         links: {
-          color: "#a855f7", // A mid-point between purple and pink
-          distance: 150,
-          enable: true,
-          opacity: 0.5,
-          width: 1,
+          enable: false,
         },
         move: {
-          direction: "none",
+          direction: "bottom-right",
           enable: true,
           outModes: {
-            default: "bounce",
+            default: "out",
           },
-          random: false,
-          speed: 1,
+          random: true,
+          speed: { min: 0.18, max: 0.72 },
           straight: false,
         },
         number: {
           density: {
             enable: true,
-            area: 800,
+            area: 1000,
           },
-          value: 80,
+          value: 92,
         },
         opacity: {
-          value: 0.5,
+          value: { min: 0.12, max: 0.72 },
+          animation: {
+            enable: true,
+            speed: 0.45,
+            minimumValue: 0.08,
+            sync: false,
+          },
         },
         shape: {
-          type: "circle",
+          type: ["circle", "triangle"],
         },
         size: {
-          value: { min: 1, max: 5 },
+          value: { min: 0.7, max: 2.7 },
         },
       },
       detectRetina: true,
@@ -87,7 +78,19 @@ const ParticleBackground = () => {
     [],
   )
 
-  return <Particles id="tsparticles" init={particlesInit} options={options} className="absolute inset-0" />
+  return (
+    <div className="space-background" aria-hidden="true">
+      <Particles id="space-particles" init={particlesInit} options={options} className="absolute inset-0 h-full w-full" />
+      <span className="shooting-star shooting-star-one" />
+      <span className="shooting-star shooting-star-two" />
+      <span className="shooting-star shooting-star-three" />
+      <span className="star-fragment star-fragment-one" />
+      <span className="star-fragment star-fragment-two" />
+      <span className="star-fragment star-fragment-three" />
+      <span className="star-fragment star-fragment-four" />
+      <span className="star-fragment star-fragment-five" />
+    </div>
+  )
 }
 
 export default ParticleBackground

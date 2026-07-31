@@ -2,170 +2,210 @@
 
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Calendar, MapPin, Building2 } from "lucide-react"
+import {
+  BrainCircuit,
+  BriefcaseBusiness,
+  Building2,
+  CalendarDays,
+  CloudCog,
+  Code2,
+  Database,
+  MapPin,
+  Network,
+  PanelsTopLeft,
+  ServerCog,
+  Sparkles,
+  Wrench,
+} from "lucide-react"
+import SectionHeader from "@/components/section-header"
 
-export const timelineData = [
+const timelineData = [
   {
     id: 1,
     company: "Quickpath",
     role: "Senior Software Engineer",
-    period: "09/2023 – 06/2026",
-    location: "San Antonio, Texas, United States (Remote)",
+    period: "September 2023 - June 2026",
+    location: "San Antonio, TX",
     type: "Full-time",
     logo: "/QuickPath.jpeg",
-    skills: [
-      "React.js", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express.js",
-      "Python", "FastAPI", "PyTorch", "LLM", "Generative AI", "PostgreSQL", "Redis",
-      "REST API", "JWT", "AWS", "Docker", "Git", "GitHub", "GitHub Actions",
-    ],
-    summary: "Led engineering delivery for high-scale SaaS platforms, real-time systems, and AI inference pipelines in a remote senior role.",
     highlights: [
-      "Led a team of 6 engineers across system design, sprint planning, code review, and production release cycles in a high-scale SaaS environment",
-      "Built real-time auction system supporting concurrent bidding with strong consistency control and low latency event propagation.",
-      "Designed distributed backend architecture for a high-traffic analytics platform, improving request pipeline efficiency and reducing processing bottlenecks under peak load",
-      "Engineered AI inference pipeline for diffusion-based image generation systems, optimizing prompt processing and reducing inference latency by ~25–30% through batching and GPU utilization improvements",
-      "Integrated Demucs based audio separation model into production pipeline, implementing optimized preprocessing and GPU batching to improve throughput and stability in largescale media processing workloads",
-      "Improved system performance through multi-layer caching (Redis) and database optimization (PostgreSQL/MySQL indexing, query tuning), significantly improving API response consistency under high concurrency",
+      "Led an engineering team across system design, sprint planning, code reviews, and production releases.",
+      "Architected BidGarage, a real-time vehicle auction platform, using NestJS, PostgreSQL row-level locking, Redis, and WebSockets to prevent bid conflicts under concurrent traffic.",
+      "Designed scalable distributed services for a high-traffic analytics platform, improving availability and reliability during heavy traffic.",
+      "Productionized Quibaro's AI image-generation model, reducing inference latency by 25-30% through prompt batching and GPU optimization.",
+      "Integrated Demucs-based vocal separation into VocalRemover's production pipeline, improving processing speed and system stability.",
+      "Reduced API response times through Redis caching, database indexing, query optimization, and backend refactoring.",
     ],
   },
   {
     id: 2,
     company: "Inventive",
     role: "Full-Stack Developer",
-    period: "03/2017 – 09/2023",
-    location: "Austin, Texas, United States",
+    period: "March 2017 - September 2023",
+    location: "Austin, TX",
     type: "Full-time",
     logo: "/Inventive.jpeg",
-    skills: [
-      "React.js", "Next.js", "TypeScript", "JavaScript", "Node.js", "Ruby on Rails",
-      "Express.js", "NestJS", "PostgreSQL", "MongoDB", "Redis", "REST API", "JWT",
-      "AWS", "Docker", "Git", "GitHub", "Jira", "Postman",
-    ],
-    summary: "Designed and delivered production-scale SaaS platforms across real-time trading, collaboration, and financial systems.",
     highlights: [
-      "Designed and delivered multiple production-scale SaaS platforms including real-time trading, collaboration, and financial systems",
-      "Developed real-time music collaboration platform using event-driven architecture and WebSocket-based synchronization, improving user engagement by ~30%",
-      "Engineered browser-based interactive asset editing system with drag-and-drop rendering engine, reducing content creation time by ~60%",
-      "Built secure investment and portfolio management platform with authentication (KYC flow), transaction processing, and analytics dashboards",
-      "Designed and implemented microservices (Node.js, FastAPI) for authentication, payments, notifications, and analytics with strong separation of concerns",
-      "Optimized backend services through caching strategies, query optimization, and modular API refactoring to improve system stability and scalability",
+      "Delivered Coowe, a production AI-powered SaaS platform, leading system architecture, AI integration, feature development, and deployment.",
+      "Developed a real-time music collaboration platform using WebSockets and event-driven architecture, increasing user engagement by approximately 30%.",
+      "Designed and developed Inkarnate's browser-based map editor, streamlining digital map creation and reducing content production time by approximately 60%.",
+      "Developed core features for ADDX, a private-market investment platform, including KYC onboarding, transaction processing, and portfolio analytics dashboards.",
+      "Designed modular services for authentication, payments, notifications, and analytics to improve maintainability and scalability.",
+      "Built responsive applications using React, Next.js, and TypeScript while collaborating with product managers, designers, and backend engineers.",
     ],
   },
   {
     id: 3,
     company: "VisibleOne",
     role: "Junior Web Developer",
-    period: "08/2016 – 03/2017",
-    location: "New Territories, Hong Kong SAR (Remote)",
+    period: "August 2016 - March 2017",
+    location: "Hong Kong",
     type: "Full-time",
     logo: "/VisibleOne.jpeg",
-    skills: [
-      "HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap", "PHP", "MySQL", "WordPress", "Git",
-    ],
-    summary: "Developed responsive business websites and small e-commerce solutions while collaborating directly with clients.",
     highlights: [
-      "Developed responsive business websites and small e-commerce solutions",
-      "Developed backend features, integrated MySQL databases, and implemented contact forms, user authentication, and product management functionality.",
-      "Maintained production websites by troubleshooting issues, optimizing performance, and applying security and feature updates.",
-      "Collaborated directly with clients to gather requirements, provide technical recommendations, and deliver projects on schedule.",
+      "Developed responsive business websites and e-commerce applications using PHP, MySQL, JavaScript, and Bootstrap.",
+      "Implemented authentication, product management, contact forms, and other database-driven features.",
+      "Maintained production websites by resolving technical issues and improving performance, security, and cross-browser compatibility.",
+      "Collaborated with clients and senior developers to translate business requirements into reliable web features and deliver projects on schedule.",
     ],
   },
 ]
 
-const skillsData = {
-  "Programming Languages": [
-    { name: "JavaScript (ES6+)", proficiency: 95 },
-    { name: "TypeScript", proficiency: 90 },
-    { name: "Python", proficiency: 85 },
-    { name: "PHP", proficiency: 80 },
-  ],
-  Frontend: [
-    { name: "React.js", proficiency: 95 },
-    { name: "Next.js", proficiency: 90 },
-    { name: "HTML5", proficiency: 90 },
-    { name: "CSS3", proficiency: 90 },
-    { name: "Tailwind CSS", proficiency: 92 },
-    { name: "Bootstrap", proficiency: 85 },
-    { name: "jQuery", proficiency: 75 },
-  ],
-  Backend: [
-    { name: "Node.js", proficiency: 92 },
-    { name: "Express.js", proficiency: 90 },
-    { name: "NestJS", proficiency: 88 },
-    { name: "FastAPI", proficiency: 85 },
-    { name: "RESTful APIs", proficiency: 93 },
-    { name: "Ruby on Rails", proficiency: 80 },
-    { name: "Django", proficiency: 78 },
-  ],
-  "AI & Machine Learning": [
-    { name: "Large Language Models (LLMs)", proficiency: 88 },
-    { name: "Generative AI", proficiency: 86 },
-    { name: "PyTorch", proficiency: 82 },
-    { name: "Demucs", proficiency: 82 },
-    { name: "AI Model Integration", proficiency: 87 },
-    { name: "Prompt Processing", proficiency: 85 },
-    { name: "Inference Pipeline Optimization", proficiency: 83 },
-  ],
-  Databases: [
-    { name: "PostgreSQL", proficiency: 92 },
-    { name: "MySQL", proficiency: 90 },
-    { name: "MongoDB", proficiency: 85 },
-    { name: "Redis", proficiency: 88 },
-  ],
-  "Cloud & DevOps": [
-    { name: "AWS", proficiency: 88 },
-    { name: "Docker", proficiency: 90 },
-    { name: "GitHub Actions", proficiency: 89 },
-    { name: "CI/CD", proficiency: 88 },
-  ],
-  "Authentication & Security": [
-    { name: "JWT", proficiency: 90 },
-    { name: "OAuth", proficiency: 85 },
-    { name: "Role-Based Access Control (RBAC)", proficiency: 87 },
-  ],
-  "Tools & Technologies": [
-    { name: "Git", proficiency: 93 },
-    { name: "GitHub", proficiency: 92 },
-    { name: "WebSockets", proficiency: 85 },
-    { name: "Jira", proficiency: 86 },
-    { name: "Postman", proficiency: 88 },
-  ],
-  Methodologies: [
-    { name: "Agile", proficiency: 90 },
-    { name: "Scrum", proficiency: 89 },
-    { name: "Code Review", proficiency: 91 },
-    { name: "Team Leadership", proficiency: 88 },
-    { name: "System Design", proficiency: 87 },
-  ],
-}
+const skillsData = [
+  {
+    category: "Languages",
+    icon: Code2,
+    skills: ["JavaScript", "TypeScript", "Python", "PHP", "C#", "Java"],
+  },
+  {
+    category: "Frontend",
+    icon: PanelsTopLeft,
+    skills: ["React", "Next.js", "HTML5", "CSS3", "Bootstrap"],
+  },
+  {
+    category: "Backend",
+    icon: ServerCog,
+    skills: ["Node.js", "NestJS", "Express.js", "FastAPI", "Ruby on Rails", "Spring Boot", "ASP.NET"],
+  },
+  {
+    category: "Databases",
+    icon: Database,
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    category: "Architecture",
+    icon: Network,
+    skills: [
+      "Microservices",
+      "Distributed Systems",
+      "WebSockets",
+      "REST APIs",
+      "API Integration",
+      "Event-Driven Architecture",
+    ],
+  },
+  {
+    category: "AI and Machine Learning",
+    icon: BrainCircuit,
+    skills: [
+      "Generative AI",
+      "Large Language Models",
+      "RAG",
+      "Agentic AI",
+      "Diffusion Models",
+      "PyTorch",
+      "GPU Optimization",
+    ],
+  },
+  {
+    category: "Cloud and DevOps",
+    icon: CloudCog,
+    skills: ["AWS", "Docker", "GitHub Actions", "Git", "GitHub"],
+  },
+  {
+    category: "Developer Tools",
+    icon: Wrench,
+    skills: ["Claude Code", "Cursor", "Jira", "Postman"],
+  },
+]
 
 export function AboutSection() {
   return (
     <div>
-      <h2 className="section-heading font-display">About Me</h2>
-      <p className="section-sub mb-12">Who I am and how I build products.</p>
-      <div className="flex flex-col md:flex-row-reverse items-center gap-10">
-        <div className="md:w-1/3">
-          <div className="relative mx-auto h-64 w-64 overflow-hidden rounded-2xl border border-white/10 shadow-glow">
-            <Image src="/Josue.png" alt="Josue Luviano portrait" fill className="object-cover" />
+      <SectionHeader
+        eyebrow="About Me"
+        title="Engineering with"
+        accent="purpose."
+        subtitle="I turn complex product ideas into reliable, scalable software that creates measurable value."
+        icon={Sparkles}
+      />
+
+      <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="relative mx-auto w-full max-w-[460px]"
+        >
+          <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-brand/25 via-transparent to-brand-blue/10 blur-2xl" />
+          <div className="glass-panel relative aspect-[5/4] overflow-hidden rounded-[2rem] border-brand/25 p-2">
+            <div className="relative h-full overflow-hidden rounded-[1.55rem]">
+              <Image
+                src="/Josue.png"
+                alt="Josue Luviano monogram"
+                fill
+                sizes="(max-width: 640px) calc(100vw - 3rem), 520px"
+                className="object-contain"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#07101f] to-transparent" />
+            </div>
           </div>
-        </div>
-        <div className="md:w-2/3 text-center md:text-left space-y-4 text-slate-300">
-          <p className="text-xl text-white font-semibold font-display">Josue Luviano</p>
-          <p>
-            I design and deploy reliable full-stack products, optimize system performance, and
-            integrate Large Language Models and automation into production-ready platforms used by
-            modern teams.
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          className="glass-panel relative overflow-hidden rounded-[1.75rem] border-slate-500/15 p-6 sm:p-7 lg:p-8"
+        >
+          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#7c6ee6]/80 to-transparent" />
+          <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-slate-50">
+            Josue Luviano
           </p>
-          <p>
-            My experience spans frontend, backend, DevOps, and AI integrations, with a strong focus
-            on clean architecture, team leadership, and measurable business impact.
+          <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#a9a2df]">
+            Senior Software Engineer
           </p>
-          <p>
-            I am passionate about building products that are elegant, scalable, and practical for
-            real-world customers across global markets.
-          </p>
-        </div>
+
+          <div className="mt-6 space-y-4 text-[15px] leading-7 text-slate-300/90">
+            <p>
+              I am a senior software engineer with more than a decade of experience delivering
+              production web platforms, distributed services, and AI-enabled products.
+            </p>
+            <p>
+              I work across architecture, backend, frontend, cloud, and machine-learning
+              integration, translating complex product requirements into reliable systems that scale.
+            </p>
+            <p>
+              My focus is disciplined engineering: clear technical decisions, maintainable code,
+              measurable performance, and thoughtful collaboration from planning through production.
+            </p>
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              ["10+", "Years Building"],
+              ["20+", "Products Shipped"],
+              ["6", "Engineers Led"],
+            ].map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-xl border border-slate-400/10 bg-slate-300/[0.025] p-3.5"
+              >
+                <p className="font-display text-xl font-bold text-slate-50">{value}</p>
+                <p className="mt-1 text-[13px] text-slate-400">{label}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </div>
   )
@@ -174,64 +214,72 @@ export function AboutSection() {
 export function ExperienceSection() {
   return (
     <div>
-      <h2 className="section-heading font-display">Experience</h2>
-      <p className="section-sub mb-12">Career path across SaaS, AI, and cloud-native platforms.</p>
-      <div className="relative space-y-8">
-        <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-brand via-brand-blue to-transparent md:block" />
+      <SectionHeader
+        eyebrow="Career Journey"
+        title="Professional"
+        accent="Experience"
+        subtitle="A decade of building production software, leading delivery, and improving systems at scale."
+        icon={BriefcaseBusiness}
+      />
+
+      <div className="relative mx-auto max-w-6xl space-y-6">
+        <div className="absolute bottom-10 left-5 top-10 w-px bg-gradient-to-b from-brand via-brand-blue/70 to-transparent md:left-8" />
         {timelineData.map((item, index) => (
-          <motion.div
+          <motion.article
             key={item.id}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: index * 0.08 }}
-            viewport={{ once: true }}
-            className={`relative flex flex-col gap-6 md:flex-row ${
-              index % 2 === 0 ? "" : "md:flex-row-reverse"
-            }`}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            viewport={{ once: true, amount: 0.12 }}
+            className="relative pl-12 md:pl-20"
           >
-            <div className="glass-panel md:w-1/2 rounded-2xl p-6 transition hover:border-brand/40">
-              <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10">
-                  <Image src={item.logo || "/placeholder.svg"} alt={item.company} fill sizes="96px" className="object-cover" />
-                </div>
-                <div className="text-center md:text-left">
-                  <h3 className="text-xl font-bold text-white">{item.role}</h3>
-                  <h4 className="text-brand-soft">{item.company}</h4>
-                  <div className="mt-2 space-y-1 text-sm text-slate-400">
-                    <div className="flex items-center justify-center gap-2 md:justify-start">
-                      <Calendar className="h-4 w-4" />
-                      <span>{item.period}</span>
-                    </div>
-                    <div className="flex items-center justify-center gap-2 md:justify-start">
-                      <MapPin className="h-4 w-4" />
-                      <span>{item.location}</span>
-                    </div>
-                    <div className="flex items-center justify-center gap-2 md:justify-start">
-                      <Building2 className="h-4 w-4" />
-                      <span>{item.type}</span>
-                    </div>
+            <div className="absolute left-[14px] top-10 z-10 h-3.5 w-3.5 rounded-full border-2 border-[#b58cff] bg-[#151338] shadow-[0_0_18px_rgba(137,92,255,0.95)] md:left-[26px]" />
+            <div className="glass-panel group relative overflow-hidden rounded-[1.5rem] border-white/10 p-5 transition duration-300 hover:border-brand/40 sm:p-6 lg:p-7">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/80 to-transparent" />
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+                    <Image src={item.logo} alt={item.company} fill sizes="96px" className="object-cover" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-soft">
+                      {item.company}
+                    </p>
+                    <h3 className="mt-1 font-display text-xl font-semibold text-white sm:text-2xl">
+                      {item.role}
+                    </h3>
                   </div>
                 </div>
+                <span className="w-fit rounded-full border border-brand/25 bg-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">
+                  {item.type}
+                </span>
               </div>
-              <p className="mt-4 text-sm text-slate-300">{item.summary}</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-300">
+
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <span className="meta-pill">
+                  <CalendarDays className="h-4 w-4" />
+                  {item.period}
+                </span>
+                <span className="meta-pill">
+                  <MapPin className="h-4 w-4" />
+                  {item.location}
+                </span>
+                <span className="meta-pill">
+                  <Building2 className="h-4 w-4" />
+                  {item.company}
+                </span>
+              </div>
+
+              <ul className="mt-5 grid gap-3 text-[14px] leading-6 text-slate-300 sm:text-[15px] lg:grid-cols-2">
                 {item.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight} className="flex gap-3">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand shadow-[0_0_9px_rgba(123,97,255,0.9)]" />
+                    <span>{highlight}</span>
+                  </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
-                {item.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs text-brand-soft"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
             </div>
-            <div className="absolute left-1/2 top-8 hidden h-3 w-3 -translate-x-1/2 rounded-full bg-brand shadow-glow-sm md:block" />
-          </motion.div>
+          </motion.article>
         ))}
       </div>
     </div>
@@ -241,40 +289,47 @@ export function ExperienceSection() {
 export function SkillsSection() {
   return (
     <div>
-      <h2 className="section-heading font-display">Skills</h2>
-      <p className="section-sub mb-12">Depth across the stack, from UI to AI inference pipelines.</p>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {Object.entries(skillsData).map(([category, skills]) => (
-          <div key={category} className="glass-panel min-h-[360px] rounded-2xl p-6 flex flex-col">
-            <h4 className="mb-5 text-center text-lg font-bold text-brand-soft md:text-left">
-              {category}
-            </h4>
-            <div className="flex-1 space-y-3 overflow-y-auto pr-1">
-              {skills.map((skill) => (
-                <SkillBar key={skill.name} name={skill.name} proficiency={skill.proficiency} />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+      <SectionHeader
+        eyebrow="Technical Toolkit"
+        title="Skills &"
+        accent="Technologies"
+        subtitle="A practical toolkit for building modern products across the interface, platform, cloud, and AI layers."
+        icon={BrainCircuit}
+      />
 
-function SkillBar({ name, proficiency }: { name: string; proficiency: number }) {
-  return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-medium text-slate-300">{name}</span>
-        <span className="whitespace-nowrap text-xs font-semibold text-brand-soft">{proficiency}%</span>
-      </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${proficiency}%` }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="h-full rounded-full bg-gradient-to-r from-brand to-brand-blue"
-        />
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {skillsData.map((group, index) => {
+          const Icon = group.icon
+          return (
+            <motion.article
+              key={group.category}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.05 }}
+              viewport={{ once: true }}
+              className="glass-panel group rounded-[1.4rem] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 sm:p-6"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 shadow-[0_0_22px_rgba(123,97,255,0.16)]">
+                  <Icon className="h-5 w-5 text-brand-soft" strokeWidth={1.7} />
+                </div>
+                <h3 className="font-display text-lg font-semibold leading-tight text-white">
+                  {group.category}
+                </h3>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1.5 text-[13px] font-medium text-slate-300 transition group-hover:border-brand/20 group-hover:text-white"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          )
+        })}
       </div>
     </div>
   )
@@ -282,7 +337,7 @@ function SkillBar({ name, proficiency }: { name: string; proficiency: number }) 
 
 export default function AboutMe() {
   return (
-    <div className="space-y-24">
+    <div className="space-y-28">
       <AboutSection />
       <div id="experience">
         <ExperienceSection />

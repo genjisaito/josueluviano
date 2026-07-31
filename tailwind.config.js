@@ -17,8 +17,8 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans, 'Segoe UI')", "system-ui", "sans-serif"],
+        display: ["var(--font-display, 'Segoe UI')", "var(--font-sans, 'Segoe UI')", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

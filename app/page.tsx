@@ -3,7 +3,19 @@
 import type React from "react"
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { ArrowRight, Github, Linkedin } from "lucide-react"
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  FolderKanban,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MessageSquare,
+  Send,
+  University,
+  UserRound,
+} from "lucide-react"
 import Navbar from "@/components/navbar"
 import SocialIcon from "@/components/social-icon"
 import Loading from "@/components/loading"
@@ -12,8 +24,10 @@ import TechStack from "@/components/tech-stack"
 import GlassPanes from "@/components/glass-panes"
 import Specializations from "@/components/specializations"
 import { AboutSection, ExperienceSection, SkillsSection } from "@/components/about-me"
+import SectionHeader from "@/components/section-header"
+import ParticleBackground from "@/components/ParticleBackground"
 
-const CONTACT_EMAIL = "bluesky.lion02@gmail.com"
+const CONTACT_EMAIL = "josueluviano012@gmail.com"
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`
 
 export default function Home() {
@@ -126,7 +140,7 @@ export default function Home() {
       id: 6,
       title: "SoundsUnite",
       description: "Real-time music collaboration platform using event-driven architecture and WebSocket-based synchronization.",
-      image: "/SoundsUnite.png",
+      image: "/soundsunite.png",
       site: "https://soundsunite.com/",
       highlights: [
         "Developed responsive interfaces for music sharing and user profile management.",
@@ -166,8 +180,14 @@ export default function Home() {
     },
   ]
 
+  const projectOrder = [5, 2, 3, 4, 1, 6, 7, 8]
+  const orderedCardsData = [...cardsData].sort(
+    (first, second) => projectOrder.indexOf(first.id) - projectOrder.indexOf(second.id),
+  )
+
   return (
-    <div className="min-h-screen text-white overflow-x-hidden">
+    <div className="relative isolate min-h-screen overflow-x-hidden text-white">
+      <ParticleBackground />
       <Navbar />
 
       {/* Hero — left intro / center glass panes / right specializations */}
@@ -195,14 +215,14 @@ export default function Home() {
                 Senior Full-Stack Developer
               </div>
 
-              <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl xl:text-[3.2rem] 2xl:text-[3.45rem]">
+              <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight sm:text-[2.5rem] xl:text-[2.8rem] 2xl:text-5xl">
                 Hi, I&apos;m <span className="text-gradient">Josue Luviano.</span>
               </h1>
 
-              <p className="mt-6 max-w-[580px] text-base leading-relaxed text-slate-300 md:text-lg xl:text-xl">
+              <p className="mt-5 max-w-[580px] text-[15px] leading-7 text-slate-300 md:text-base xl:text-lg">
                 I build scalable web applications and AI-powered solutions that solve real-world problems.
               </p>
-              <p className="mt-3 max-w-[600px] text-sm leading-relaxed text-slate-400 md:text-base xl:text-lg">
+              <p className="mt-3 max-w-[600px] text-sm leading-6 text-slate-400 md:text-[15px] xl:text-base">
                 10+ years of experience designing, developing, and delivering production-grade SaaS platforms and AI
                 systems.
               </p>
@@ -254,19 +274,19 @@ export default function Home() {
 
       <TechStack />
 
-      <section id="about" className="py-20">
+      <section id="about" className="content-section py-20 md:py-24">
         <div className="site-shell">
           <AboutSection />
         </div>
       </section>
 
-      <section id="experience" className="py-20">
+      <section id="experience" className="content-section border-y border-white/[0.035] py-20 md:py-24">
         <div className="site-shell">
           <ExperienceSection />
         </div>
       </section>
 
-      <section id="projects" className="py-20">
+      <section id="projects" className="content-section py-20 md:py-24">
         <div className="site-shell">
           <motion.div
             initial={{ opacity: 0 }}
@@ -274,10 +294,15 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="section-heading font-display">Projects</h2>
-            <p className="section-sub mb-12">Production platforms I&apos;ve designed, built, and shipped.</p>
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-              {cardsData.map((project) => (
+            <SectionHeader
+              eyebrow="Selected Work"
+              title="Production"
+              accent="Projects"
+              subtitle="Real products designed, engineered, and delivered for demanding users and business-critical workflows."
+              icon={FolderKanban}
+            />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {orderedCardsData.map((project) => (
                 <ProjectCard key={project.id} {...project} />
               ))}
             </div>
@@ -285,132 +310,177 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="py-20">
+      <section id="skills" className="content-section border-y border-white/[0.035] py-20 md:py-24">
         <div className="site-shell">
           <SkillsSection />
         </div>
       </section>
 
-      <section id="education" className="py-20">
+      <section id="education" className="content-section py-20 md:py-24">
         <div className="site-shell">
-          <h2 className="section-heading font-display">Education</h2>
-          <p className="section-sub mb-12">Academic foundation in computer engineering.</p>
-          <div className="mx-auto flex max-w-4xl flex-col gap-6">
-            <article className="glass-panel relative overflow-hidden rounded-2xl p-8">
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-brand-soft">
-                  Master&apos;s Degree
-                </span>
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-slate-300">
-                  09/2014 – 08/2016
-                </span>
-              </div>
-              <h4 className="mt-4 text-2xl font-semibold text-white">Master of Computer Engineering</h4>
-              <p className="mt-1 text-sm uppercase tracking-[0.2em] text-brand-soft/80">
-                Hong Kong | The University of Hong Kong
-              </p>
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-soft/80">Master&apos;s Thesis</p>
-                <p className="mt-2 text-lg font-medium leading-relaxed text-white">
-                  Design and Evaluation of a Machine Learning–Based Real-Time Data Prediction and Decision Support System
-                </p>
-              </div>
-            </article>
-
-            <article className="glass-panel relative overflow-hidden rounded-2xl p-8">
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-blue to-transparent" />
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-full border border-brand-blue/30 bg-brand-blue/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-sky-200">
-                  Bachelor&apos;s Degree
-                </span>
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-slate-300">
-                  09/2011 – 05/2014
-                </span>
-              </div>
-              <h4 className="mt-4 text-2xl font-semibold text-white">Bachelor of Computer Engineering</h4>
-              <p className="mt-1 text-sm uppercase tracking-[0.2em] text-sky-200/80">
-                Hong Kong | The University of Hong Kong
-              </p>
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-200/80">Bachelor&apos;s Thesis</p>
-                <p className="mt-2 text-lg font-medium leading-relaxed text-white">
-                  Design and Implementation of a Web-Based Remote Monitoring System Using Embedded Sensors
-                </p>
-              </div>
-            </article>
+          <SectionHeader
+            eyebrow="Education"
+            title="My"
+            accent="Education"
+            subtitle="A strong academic foundation in computer engineering shaped my problem-solving mindset and technical depth."
+            icon={GraduationCap}
+          />
+          <div className="mx-auto flex max-w-5xl flex-col gap-5">
+            {[
+              {
+                level: "Master's Degree",
+                degree: "Master of Computer Engineering",
+                school: "The University of Hong Kong",
+                period: "September 2014 - August 2016",
+                focus: "Machine Learning, Real-Time Data Systems, Decision Support, and Distributed Systems",
+              },
+              {
+                level: "Bachelor's Degree",
+                degree: "Bachelor of Computer Engineering",
+                school: "The University of Hong Kong",
+                period: "September 2011 - May 2014",
+                focus: "Web-Based Systems, Networking, Embedded Sensors, and Remote Monitoring",
+              },
+            ].map((education, index) => (
+              <motion.article
+                key={education.level}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="glass-panel relative overflow-hidden rounded-[1.5rem] border-brand/25 p-5 sm:p-6 lg:p-7"
+              >
+                <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-brand via-[#c05cff] to-transparent" />
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[1.15rem] border border-brand/35 bg-brand/10 shadow-[0_0_30px_rgba(123,97,255,0.23)]">
+                    <GraduationCap className="h-9 w-9 text-brand-soft" strokeWidth={1.6} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-soft">
+                        {education.level}
+                      </span>
+                      <span className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                        <span className="mr-2 inline-block h-2 w-2 rounded-full bg-brand" />
+                        Full-time
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-xl font-semibold text-white sm:text-2xl">
+                      {education.degree}
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium uppercase tracking-[0.06em] text-slate-400">
+                      <span className="flex items-center gap-2">
+                        <University className="h-5 w-5 text-brand-soft" />
+                        {education.school}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <CalendarDays className="h-5 w-5" />
+                        {education.period}
+                      </span>
+                    </div>
+                    <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.035] p-4">
+                      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-soft">
+                        <BookOpen className="h-4 w-4" />
+                        Focus Areas
+                      </p>
+                      <p className="mt-2 text-[15px] leading-6 text-slate-300 sm:text-base">{education.focus}</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="contact" className="py-20">
+      <section id="contact" className="content-section border-t border-white/[0.035] py-20 md:py-24">
         <div className="site-shell">
-          <h2 className="section-heading font-display">Contact</h2>
-          <p className="section-sub mb-12">Let&apos;s build something exceptional together.</p>
-          <div className="mx-auto max-w-2xl">
-            <div className="glass-panel rounded-2xl p-6 md:p-8">
-              <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-soft/80">Email</p>
-                <a
-                  href={GMAIL_COMPOSE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-lg font-semibold text-brand-soft hover:text-white"
-                >
-                  {CONTACT_EMAIL}
-                </a>
+          <SectionHeader
+            eyebrow="Get In Touch"
+            title="Contact"
+            accent="Me"
+            subtitle="Have a project in mind or want to collaborate? I'd love to hear from you."
+            icon={Mail}
+          />
+          <div className="contact-stage mx-auto max-w-2xl">
+            <div className="glass-panel rounded-[1.6rem] border-brand/30 p-5 shadow-[0_0_55px_rgba(108,60,255,0.16)] sm:p-7">
+              <div className="mb-4 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-4 sm:p-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand-soft">
+                  <Mail className="h-6 w-6" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-soft">Email</p>
+                  <a
+                    href={GMAIL_COMPOSE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 block break-all text-[15px] font-semibold text-white transition hover:text-brand-soft sm:text-base"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
               </div>
-              <form className="space-y-4" onSubmit={handleSubmit}>
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-slate-400">
-                    Name
-                  </label>
-                  <input
-                    placeholder="Please enter your name"
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
-                    required
-                  />
+              <form className="space-y-3" onSubmit={handleSubmit}>
+                <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3.5 transition focus-within:border-brand/55 focus-within:bg-brand/[0.055] sm:px-5">
+                  <UserRound className="h-6 w-6 shrink-0 text-brand-soft" strokeWidth={1.6} />
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor="name" className="block text-[11px] font-bold uppercase tracking-[0.16em] text-brand-soft">
+                      Name
+                    </label>
+                    <input
+                      placeholder="Please enter your name"
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="mt-1 block w-full bg-transparent text-[15px] text-white outline-none placeholder:text-slate-500"
+                      required
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-400">
-                    Email
-                  </label>
-                  <input
-                    placeholder="Enter your email"
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
-                    required
-                  />
+                <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3.5 transition focus-within:border-brand/55 focus-within:bg-brand/[0.055] sm:px-5">
+                  <Mail className="h-6 w-6 shrink-0 text-brand-soft" strokeWidth={1.6} />
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor="email" className="block text-[11px] font-bold uppercase tracking-[0.16em] text-brand-soft">
+                      Email
+                    </label>
+                    <input
+                      placeholder="Enter your email"
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="mt-1 block w-full bg-transparent text-[15px] text-white outline-none placeholder:text-slate-500"
+                      required
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-400">
-                    Message
-                  </label>
-                  <textarea
-                    placeholder="Enter your message here"
-                    id="message"
-                    name="message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="mt-1 block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none focus:border-brand/50"
-                    required
-                  />
+                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3.5 transition focus-within:border-brand/55 focus-within:bg-brand/[0.055] sm:px-5">
+                  <MessageSquare className="mt-1 h-6 w-6 shrink-0 text-brand-soft" strokeWidth={1.6} />
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor="message" className="block text-[11px] font-bold uppercase tracking-[0.16em] text-brand-soft">
+                      Message
+                    </label>
+                    <textarea
+                      placeholder="Enter your message here"
+                      id="message"
+                      name="message"
+                      rows={3}
+                      value={formData.message}
+                      onChange={handleChange}
+                      className="mt-1 block w-full resize-y bg-transparent text-[15px] text-white outline-none placeholder:text-slate-500"
+                      required
+                    />
+                  </div>
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-gradient-to-r from-brand to-brand-blue py-3 font-semibold text-white shadow-glow transition hover:brightness-110"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#5935ff] via-[#922fff] to-[#db3f91] py-3.5 text-[15px] font-semibold text-white shadow-[0_0_30px_rgba(129,55,255,0.25)] transition hover:brightness-110"
                 >
                   Send Message
+                  <Send className="h-5 w-5" />
                 </button>
               </form>
             </div>
@@ -421,7 +491,6 @@ export default function Home() {
       <footer className="border-t border-white/5 py-12">
         <div className="site-shell">
           <div className="mb-8 flex flex-wrap justify-center gap-6">
-            <SocialIcon icon={<Github />} href="https://github.com/ironman0801" label="GitHub" />
             <SocialIcon icon={<Linkedin />} href="https://www.linkedin.com/in/josue-luviano-codelover/" label="LinkedIn" />
           </div>
           <div className="text-center text-sm text-slate-500">
@@ -439,7 +508,6 @@ export default function Home() {
 function ProjectCard({
   title,
   description,
-  tags,
   image,
   site,
   highlights,
@@ -452,40 +520,33 @@ function ProjectCard({
   highlights?: string[]
 }) {
   return (
-    <article className="glass-panel group rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 md:p-6">
+    <article className="glass-panel group rounded-[1.5rem] p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 md:p-6">
       {site ? (
         <a href={site} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-white/10 bg-black/40">
-          <img src={image} alt={title} className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          <img src={image} alt={title} className="h-48 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         </a>
       ) : (
         <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40">
-          <img src={image} alt={title} className="h-52 w-full object-cover" />
+          <img src={image} alt={title} className="h-48 w-full object-cover" />
         </div>
       )}
       <div className="mt-5 flex items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-brand-soft/80">Key Project</p>
-          <h3 className="mt-1 text-2xl font-semibold text-white">{title}</h3>
+          <h3 className="mt-1 font-display text-xl font-semibold text-white sm:text-2xl">{title}</h3>
         </div>
         <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-brand-soft">
           Featured
         </span>
       </div>
-      <p className="mt-3 leading-relaxed text-slate-300">{description}</p>
+      <p className="mt-3 text-[15px] leading-6 text-slate-300 sm:text-base">{description}</p>
       {highlights && highlights.length > 0 && (
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-300">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-[14px] leading-6 text-slate-300 sm:text-[15px]">
           {highlights.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       )}
-      <div className="mt-5 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-brand-soft">
-            {tag}
-          </span>
-        ))}
-      </div>
       {site && (
         <div className="mt-6 border-t border-white/10 pt-4">
           <a

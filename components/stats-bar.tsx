@@ -7,7 +7,7 @@ const stats = [
   { value: "10+", label: "Years Experience", icon: Rocket },
   { value: "20+", label: "Projects Delivered", icon: Code2 },
   { value: "6", label: "Engineers Led", icon: Users },
-  { value: "100%", label: "Client Satisfaction", icon: Cloud },
+  { value: "92%", label: "Client Satisfaction", icon: Cloud },
 ]
 
 export default function StatsBar() {
@@ -29,12 +29,12 @@ export default function StatsBar() {
                 index < stats.length - 1 ? "md:border-r md:border-white/10" : ""
               }`}
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#6c68cc]/15 bg-[#5660aa]/10 shadow-[0_0_24px_rgba(91,90,221,0.15)]">
-                <Icon className="text-[#8d73ff]" size={24} strokeWidth={1.7} />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#6c68cc]/15 bg-[#5660aa]/10 shadow-[0_0_24px_rgba(91,90,221,0.15)]">
+                <Icon className="text-[#8d73ff]" size={22} strokeWidth={1.7} />
               </div>
               <div>
-                <p className="font-display text-xl font-bold text-white md:text-2xl">{stat.value}</p>
-                <p className="mt-1 text-xs text-slate-400 md:text-sm">{stat.label}</p>
+                <p className="font-display text-lg font-bold text-white md:text-xl">{stat.value}</p>
+                <p className="mt-1 text-[11px] text-slate-400 md:text-[13px]">{stat.label}</p>
               </div>
             </div>
           )

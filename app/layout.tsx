@@ -16,10 +16,23 @@ const syne = Syne({
 })
 
 export const metadata: Metadata = {
-  title: "Josue Luviano - Senior Full-Stack Developer",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: "Josue Luviano - Senior Software Engineer",
   description:
-    "Portfolio of Josue Luviano, Senior Full-Stack Developer specializing in scalable web applications and AI-powered solutions.",
+    "Portfolio of Josue Luviano, Senior Software Engineer specializing in scalable web applications, distributed systems, and AI-powered products.",
   generator: "Next.js",
+  openGraph: {
+    title: "Josue Luviano - Senior Software Engineer",
+    description: "Scalable web platforms, distributed systems, and production AI engineering.",
+    type: "website",
+    images: [{ url: "/og.png", width: 1672, height: 939, alt: "Josue Luviano portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Josue Luviano - Senior Software Engineer",
+    description: "Scalable web platforms, distributed systems, and production AI engineering.",
+    images: ["/og.png"],
+  },
 }
 
 export default function RootLayout({
